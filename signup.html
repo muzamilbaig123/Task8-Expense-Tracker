@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 8 Register FinTrack Pro</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="logo-icon"
+            ><img src="images/logo.png" alt="FinTech Logo"
+          /></span>
+        </div>
+
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-subtitle">Join FinTrack Pro</p>
+
+        <div class="form-group">
+          <label>Choose a Username</label>
+          <input
+            type="text"
+            id="signup-username"
+            placeholder="Enter username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            id="signup-password"
+            placeholder="Enter password"
+          />
+        </div>
+
+        <button id="signup-btn" class="btn-success">Register</button>
+
+        <p id="signup-error" class="error-msg hidden">
+          Username already exists
+        </p>
+
+        <p id="signup-success" class="success-msg hidden">
+          Account created! Redirecting...
+        </p>
+
+        <p class="auth-link">
+          Already have an account? <a href="login.html">Login here</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="script/signup.js"></script>
+  </body>
+</html>

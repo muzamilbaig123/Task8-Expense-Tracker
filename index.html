@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 8 FinTrack Pro Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="dashboard-page">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">
+          <img src="images/logo.png" alt="FinTech Logo" />
+        </span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" id="nav-dashboard">
+          <i class="ri-dashboard-line"></i> Dashboard
+        </a>
+        <a href="#" class="nav-item" id="nav-settings">
+          <i class="ri-settings-3-line"></i> Settings
+        </a>
+      </nav>
+
+      <button id="add-transaction-btn" class="btn-add-transaction">
+        + Add Transaction
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div></div>
+        <div class="topbar-right">
+          <span id="topbar-username" class="topbar-user">muzamil</span>
+          <button id="logout-btn" class="btn-logout">↪ Logout</button>
+        </div>
+      </header>
+
+      <!-- Dashboard Section -->
+      <section id="section-dashboard">
+        <div class="page-header">
+          <h1>Financial Overview</h1>
+          <p>Real-time tracking application</p>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="ri-bank-line"></i></div>
+            <p class="stat-label">Current Balance</p>
+            <p class="stat-value" id="stat-balance">$0.00</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="ri-arrow-up-line"></i></div>
+            <p class="stat-label">Total Income</p>
+            <p class="stat-value green-text" id="stat-income">$0.00</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon red"><i class="ri-arrow-down-line"></i></div>
+            <p class="stat-label">Total Expense</p>
+            <p class="stat-value red-text" id="stat-expense">$0.00</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="ri-exchange-line"></i></div>
+            <p class="stat-label">Total Transactions</p>
+            <p class="stat-value" id="stat-count">0</p>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-row">
+          <div class="chart-card">
+            <h2>Cash Flow Analysis</h2>
+            <canvas id="cashflow-chart"></canvas>
+          </div>
+
+          <div class="preferences-card">
+            <h2>Preferences</h2>
+
+            <div class="pref-row">
+              <span>Dark Mode</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="dark-mode-toggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <button id="reset-btn" class="btn-reset">
+              <i class="ri-delete-bin-line"></i> Reset All Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Transition Table -->
+        <div class="transactions-card">
+          <h2>All Transactions</h2>
+
+          <div class="transactions-filter">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search transactions..."
+              class="search-input"
+            />
+            <select id="filter-select" class="filter-select">
+              <option value="all">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          <table class="transactions-table">
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>DESCRIPTION</th>
+                <th>CATEGORY</th>
+                <th>AMOUNT</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-tbody">
+              <!-- rows inject hongi JS se -->
+            </tbody>
+          </table>
+
+          <div id="empty-state" class="empty-state">
+            <p>No transactions yet. Add your first one!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Setting Section -->
+      <section id="section-settings" class="hidden">
+        <div class="page-header">
+          <h1>Settings</h1>
+          <p>Manage your profile & preferences</p>
+        </div>
+        <div class="settings-card">
+          <div class="form-group">
+            <label>Display Name</label>
+            <input type="text" id="settings-name" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label>Preferred Currency</label>
+            <select id="settings-currency">
+              <option value="PKR">Rs PKR</option>
+              <option value="USD">$ USD</option>
+              <option value="EUR">€ EUR</option>
+              <option value="GBP">£ GBP</option>
+              <option value="INR">₹ INR</option>
+              <option value="JPY">¥ JPY</option>
+            </select>
+          </div>
+          <button id="save-settings-btn" class="btn-primary">
+            Save Settings
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!--  Add Transition Modal  -->
+    <div id="transaction-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Add Transaction</h2>
+          <button id="modal-close" class="modal-close">✕</button>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <input
+            type="text"
+            id="txn-description"
+            placeholder="e.g. Grocery shopping"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Amount</label>
+          <input type="number" id="txn-amount" placeholder="0.00" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <input
+            type="text"
+            id="txn-category"
+            placeholder="e.g. Food, Salary..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Type</label>
+          <select id="txn-type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+
+        <button id="txn-submit-btn" class="btn-primary">Add Transaction</button>
+
+        <p id="txn-error" class="error-msg hidden">Please fill all fields</p>
+      </div>
+    </div>
+
+    <script src="script/script.js"></script>
+  </body>
+</html>
